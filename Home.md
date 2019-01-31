@@ -1,6 +1,8 @@
-# References
+# [Building](Building)
 
-## [AntRunner.Interface](AntRunner.Interface)
+# [Debugging](Debugging)
+
+# [AntRunner.Interface](AntRunner.Interface)
 
 - [`Ant`](AntRunner.Interface#ant)
 - [`AntAction`](AntRunner.Interface#antaction)
@@ -12,4 +14,4 @@
 - [`ItemBonusValues`](AntRunner.Interface#itembonusvalues)
 - [`ItemColor`](AntRunner.Interface#itemcolor)
 
-## [Map Creation](Maps)
+# [Map Creation](Maps)
