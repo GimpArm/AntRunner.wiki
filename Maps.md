@@ -3,7 +3,7 @@ Maps can be created by making a simple bitmap (bmp) image file and placing it in
 ### SteelWall
 *Black* `rgb(0,0,0)`
 
-Do not create empty spaces completely surrounded by SteelWall. It is possible for an ant/home/flag to randomly be placed in this space.
+Do not create empty spaces completely surrounded by SteelWall. It is possible for an ant/home/flag to randomly be placed in this space. The edge of the map will always be a SteelWall so you do not need to draw this in.
 
 ### BrickWall
 *Red* `rgb(255,0,0)`
