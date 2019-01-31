@@ -1,4 +1,3 @@
-## Maps
 Maps can be created by making a simple bitmap (bmp) image file and placing it in the Maps folder. Each pixel is a point on the map. All colors which are not defined are ignored.
 
 ### SteelWall
