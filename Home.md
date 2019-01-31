@@ -11,3 +11,5 @@
 - [`Item`](AntRunner.Interface#item)
 - [`ItemBonusValues`](AntRunner.Interface#itembonusvalues)
 - [`ItemColor`](AntRunner.Interface#itemcolor)
+
+## [Map Creation](Maps)
