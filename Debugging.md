@@ -11,7 +11,7 @@ All `AntRunner.exe` arguments which are paths to dll files will attempt to load 
 3. Right click the `AntRunner` in solution explorer and choose `Properties`.
 4. Under `Arguments` enter `debug "C:\path\to\your\AwesomeAnt.dll"`. Save and close properties.
 5. Right click the `AntRunner` in solution explorer and choose `Set as StartUp Project`.
-6. Click `Start Debugging` and you will see your and is loaded with the debugger attached. There will also be a red `Debug`in the upper right corner.
+6. Click `Start Debugging` and you will see your ant is loaded with the debugger attached. There will also be a red `Debug` in the upper right corner.
 
 ## Setting up one click debugging for a .NET Framework project
 
@@ -21,4 +21,4 @@ All `AntRunner.exe` arguments which are paths to dll files will attempt to load 
 4. Under `Command line arguments` enter `debug "C:\path\to\your\AwesomeAnt.dll"`.
 5. Under `Workind directory` enter the path to the `AntRunner.exe`.
 6. Save and close properties.
-7. Click `Start Debugging` and you will see your and is loaded with the debugger attached. There will also be a red `Debug`in the upper right corner.
+7. Click `Start Debugging` and you will see your ant is loaded with the debugger attached. There will also be a red `Debug` in the upper right corner.
