@@ -1,6 +1,8 @@
 *netstandard2.0 project is recommended.*
 
-Execute the AntRunner.exe with the argument `debug` then attach to the process with the Visual Studio debugger. The `debug` argument waits for each ant to finish before continuing so you have time to debug. You can also press **F5** while AntRunner.exe is running to toggle debug mode on and off.
+Executing the `AntRunner.exe` with the argument `debug` causes the game manager to wait for each ant to finish before continuing so you have time to debug. You can also press **F5** while `AntRunner.exe` is running to toggle debug mode on and off.
+
+All `AntRunner.exe` arguments which are paths to dll files will attempt to load as ants at start up.
 
 ## Setting up one click debugging for a .NET Standard project
 
