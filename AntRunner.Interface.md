@@ -7,7 +7,7 @@ public abstract class AntRunner.Interface.Ant
 ```
 
 Example
-```
+```csharp
 public class AwesomeAnt : Ant
 {
   //Your code here
@@ -38,7 +38,7 @@ Methods
 | `void` | Tick(`GameState` state) | Method called to begin processing for each turn. | 
 
 Initialize Example
-```
+```csharp
 public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor, int startX, int startY)
 {
     _mapWidth = mapWidth;
@@ -50,7 +50,7 @@ public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor,
 ```
 
 Tick Example
-```
+```csharp
 public override void Tick(GameState state)
 {
     //Do Stuff
