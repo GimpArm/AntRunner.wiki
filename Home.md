@@ -1,6 +1,15 @@
 ## [Building](Building)
 
+- [`C#`](Building#c-netstandard20)
+- [`JavaScript`](Debugging#javascript-node)
+- [`PHP`](Debugging#php)
+- [`Tips`](Debugging#tips)
+
 ## [Debugging](Debugging)
+
+- [`C#`](Debugging#c)
+- [`JavaScript`](Debugging#javascript-node)
+- [`PHP`](Debugging#php)
 
 ## [AntRunner.Interface](AntRunner.Interface)
 
