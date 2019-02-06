@@ -1,7 +1,7 @@
 See the `Examples` in the release zip file for an example of how to successfully create a basic ant.
 
 ## C# netstandard2.0
-Create a .Net assembly (Standard 2.0 preferred), include `AntRunner.Interface.dll` as a reference and create a class which inherts from `AntRunner.Interface.Ant`. Build your project and load the resulting DLL into `AntRunner.exe`.
+Create a .Net standard 2.0 assembly, include `AntRunner.Interface.dll` as a reference and create a class which inherts from `AntRunner.Interface.Ant`. Build your project and load the resulting DLL into `AntRunner.exe`.
 ```csharp
 using AntRunner.Interface;
 
