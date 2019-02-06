@@ -1,8 +1,53 @@
+See the `Examples` in the release zip file for an example of how to successfully create a basic ant.
+
+## C# netstandard2.0
 Create a .Net assembly (Standard 2.0 preferred), include `AntRunner.Interface.dll` as a reference and create a class which inherts from `AntRunner.Interface.Ant`. Build your project and load the resulting DLL into `AntRunner.exe`.
+```csharp
+using AntRunner.Interface;
 
-See the `ExampleAnt` in the release zip file for an example of how to successfully create a basic ant.
+public class MyAnt : Ant {
+    public string Name => "C# Ant";
+    public void Initialize(int mapWidth, int mapHeight, ItemColor color, int startX, int startY) {
+        //Initialize code here
+    }
+    public Tick(GameState state) {
+        //Game code here
+    }
+}
+```
 
-### Tips
+
+## JavsScript (node)
+Create a `.js` file and `require("AntRunner");` and pass your ant object to `AntRunner.Create()`. Load the `.js` file into `AntRunner.exe`.
+```javascript
+var AntRunner = require("AntRunner");
+AntRunner.Create({
+    "Name": "NodeJs Ant",
+    "Initialize" : function(mapWidth, mapHeight, color, startX, startY) {
+        //Initialize code here
+    },
+    "Tick": function(state) {
+        //Game code here
+    }
+};
+```
+
+## PHP
+Crate a `.php` file and a class that extends `AntRunner\Ant`.  Load the `.php` file into `AntRunner.exe`.
+```php
+<?php
+class MyAnt extends AntRunner\Ant {
+    public $Name = "PHP Ant";
+    public function Initialize($mapWidth, $mapHeight, $color, $startX, $startY) {
+        //Initialize code here
+    }
+    public function Tick(AntRunner\GameState $state) {
+        //Game code here
+    }
+}
+```
+
+## Tips
 * Implement structures to keep track of the map and your ant's current situation.
 * Implement a [path finding algorithm](https://en.wikipedia.org/wiki/Pathfinding).
 * Implement various strategies for your ant to use that can change depending on the `GameState`.
