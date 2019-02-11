@@ -75,7 +75,7 @@ The Python wrapper contains the [IronPython](https://ironpython.net) executable 
 
 **Currently I cannot get ptvsd to load with IronPython so Python debugging is not working.**
 
-Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port.
+Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port. The `ptvsd.port` value must match the port in `launch.json`.
 ```javascript
 {
     "debug": 1,
