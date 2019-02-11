@@ -47,6 +47,25 @@ class MyAnt extends AntRunner\Ant {
 }
 ```
 
+## Python
+Currently using [IronPython 2.7](https://ironpython.net) so you need to create a `.py` file, import the IronPython clr module `import clr`, add a reference to `AntRunner.Interface`, and create a class that extends `AntRunner.Intreface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
+```python
+import clr
+clr.AddReference("AntRunner.Interface")
+import AntRunner.Interface.Ant
+from AntRunner.Interface import *
+
+class MyAnt(AntRunner.Interface.Ant):
+	Name = "Python Ant"
+	def Initialize(self, mapWidth, mapHeight, color, startX, startY):
+		#Initialize code here
+		pass
+
+	def Tick(self, state):
+		#Game code here
+		pass
+```
+
 ## Tips
 * Implement structures to keep track of the map and your ant's current situation.
 * Implement a [path finding algorithm](https://en.wikipedia.org/wiki/Pathfinding).
