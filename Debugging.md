@@ -6,6 +6,8 @@ Executing the `AntRunner.exe` with the argument `debug` causes the game manager 
 
 All `AntRunner.exe` arguments which are paths to dll files will attempt to load as ants at start up.
 
+The `Examples\csharp.zip` file contained in the release zip has a netstandard2.0 project for C# already configured.
+
 ### Setting up one click debugging for a .NET Standard project
 
 1. Right click on your solution file and choose `Add -> Exising Project...`.
@@ -40,7 +42,7 @@ Edit the `antsettings.json` file to turn node debugging on and off and to set yo
 
 ### Setting up one click debugging for JavaScript with Visual Studio Code
 
-The `Examples\js-example.zip` file contained in the release zip has a workspace for debugging already configured.
+The `Examples\js.zip` file contained in the release zip has a workspace for debugging already configured.
 
 Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Attach Node` debug task will start the game, load the `Ant.js` file, and attach the debugger.
 
@@ -63,6 +65,29 @@ Edit the `antsettings.json` file to turn node debugging on and off and to set yo
 1. Install the [PHP Debug extension](https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-debug).
 2. Recommended but not required to install the [PHP IntelliSense extension](https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-intellisense).
 
-The `Examples\php-example.zip` file contained in the release zip has a workspace for debugging already configured.
+The `Examples\php.zip` file contained in the release zip has a workspace for debugging already configured.
 
 Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Listen for XDebug` debug task will start the game, load the `Ant.php` file, and attach the debugger.
+
+## Python
+
+The Python wrapper contains the [IronPython](https://ironpython.net) executable `ipy.exe`, the `python27` module folder and a `lib` folder containing the `ptvsd` module [Python Tools for Visual Studio debug server](https://github.com/Microsoft/ptvsd).
+
+**Currently I cannot get ptvsd to load with IronPython so Python debugging is not working.**
+
+Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port.
+```javascript
+{
+    "debug": 1,
+    "ptvsd.port": "25494"
+}
+```
+
+### Setting up one click debugging for Python with Visual Studio Code
+
+1. Install the [Microsoft Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
+2. Install Python and set up the required paths.
+
+The `Examples\python.zip` file contained in the release zip has a workspace for debugging already configured.
+
+Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Attach to Python` debug task will start the game, load the `Ant.py` file, and attach the debugger.
