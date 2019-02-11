@@ -70,24 +70,24 @@ public enum AntRunner.Interface.AntAction
 
 Enum
 
-| Name | Summary | 
-| --- | --- | 
-| Wait | Ant does nothing. | 
-| MoveRight | Ant attempts to move one space to the right. | 
-| MoveDown | Ant attempts to move one space below. | 
-| MoveLeft | Ant attempts to move one space to the left. | 
-| MoveUp | Ant attempts to move one space above. | 
-| EchoRight | Ant performs an echo to the right. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
-| EchoDown | Ant performs an echo below. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
-| EchoLeft | Ant performs an echo to the left. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
-| EchoUp | Ant performs an echo above. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
-| ShieldOn | Ant turns on its shield if it has any.  For every 4 ticks the shield is on, it will lose 1 point. | 
-| ShieldOff | Ant turns off its shield. | 
-| DropBomb | Ant drops a bomb at the current position if it has any. | 
-| ShootRight | Ant shoot its laser in a straight line to the right. | 
-| ShootDown | Ant shoot its laser in a straight line below. | 
-| ShootLeft | Ant shoot its laser in a straight line to the left. | 
-| ShootUp | Ant shoot its laser in a straight line above. | 
+| Name | Value | Summary | 
+| --- | --- |  --- | 
+| Wait | `0` | Ant does nothing. | 
+| MoveRight | `1` | Ant attempts to move one space to the right. | 
+| MoveDown | `2` | Ant attempts to move one space below. | 
+| MoveLeft | `3` | Ant attempts to move one space to the left. | 
+| MoveUp | `4` | Ant attempts to move one space above. | 
+| EchoRight | `5` | Ant performs an echo to the right. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
+| EchoDown | `6` | Ant performs an echo below. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
+| EchoLeft | `7` | Ant performs an echo to the left. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
+| EchoUp | `8` | Ant performs an echo above. The response will come in the GameState of the next Tick() call.  See `AntRunner.Interface.EchoResponse` | 
+| ShieldOn | `9` | Ant turns on its shield if it has any.  For every 4 ticks the shield is on, it will lose 1 point. | 
+| ShieldOff | `10` | Ant turns off its shield. | 
+| DropBomb | `11` | Ant drops a bomb at the current position if it has any. | 
+| ShootRight | `12` | Ant shoot its laser in a straight line to the right. | 
+| ShootDown | `13` | Ant shoot its laser in a straight line below. | 
+| ShootLeft | `14` | Ant shoot its laser in a straight line to the left. | 
+| ShootUp | `15` | Ant shoot its laser in a straight line above. | 
 
 
 ## `DamageValues`
@@ -135,25 +135,25 @@ public enum AntRunner.Interface.GameEvent
 
 Enum
 
-| Name | Summary | 
-| --- | --- | 
-| Nothing | Nothing has occurred. | 
-| CollisionDamage | Ant ran into an object when it attempted to move and incurred damage.  The move was unsuccessful and the ant remains at its current location.  See `AntRunner.Interface.DamageValues.Collision` | 
-| ImpactDamageRight | Another ant ran into or rammed the ant from the right and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
-| ImpactDamageDown | Another ant ran into or rammed the ant from below and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
-| ImpactDamageLeft | Another ant ran into or rammed the ant from the left and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
-| ImpactDamageUp | Another ant ran into or rammed the ant from above and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
-| ShotDamageRight | Ant was shot by a laser and incurred damage from the right.  See `AntRunner.Interface.DamageValues.Shot` | 
-| ShotDamageDown | Ant was shot by a laser and incurred damage from below.  See `AntRunner.Interface.DamageValues.Shot` | 
-| ShotDamageLeft | Ant was shot by a laser and incurred damage from the left.  See `AntRunner.Interface.DamageValues.Shot` | 
-| ShotDamageUp | Ant was shot by a laser and incurred damage from above.  See `AntRunner.Interface.DamageValues.Shot` | 
-| BombDamage | Ant walked over a bomb and incurred damage.  See `AntRunner.Interface.DamageValues.Bomb` | 
-| PickUpBomb | Ant picked up a Bomb Power-up.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
-| PickUpShield | Ant picked up a Shield Power-up.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
-| PickUpHealth | Ant picked up a Health Power-up.  See `AntRunner.Interface.ItemBonusValues.Health` | 
-| PickUpFlag | Ant picked up the Flag. Run to the correct color home! | 
-| Dead | Ant has died and will no longer be getting Tick() calls. | 
-| GameOver | The game is over, either an ant successfully retrieved the flag or all ants have died. | 
+| Name | Value | Summary | 
+| --- | --- | --- | 
+| Nothing | `0` | Nothing has occurred. | 
+| CollisionDamage | `1` | Ant ran into an object when it attempted to move and incurred damage.  The move was unsuccessful and the ant remains at its current location.  See `AntRunner.Interface.DamageValues.Collision` | 
+| ImpactDamageRight | `2` | Another ant ran into or rammed the ant from the right and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
+| ImpactDamageDown | `4` | Another ant ran into or rammed the ant from below and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
+| ImpactDamageLeft | `8` | Another ant ran into or rammed the ant from the left and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
+| ImpactDamageUp | `16` | Another ant ran into or rammed the ant from above and incurred damage.  See `AntRunner.Interface.DamageValues.Impact` | 
+| ShotDamageRight | `32` | Ant was shot by a laser and incurred damage from the right.  See `AntRunner.Interface.DamageValues.Shot` | 
+| ShotDamageDown | `64` | Ant was shot by a laser and incurred damage from below.  See `AntRunner.Interface.DamageValues.Shot` | 
+| ShotDamageLeft | `128` | Ant was shot by a laser and incurred damage from the left.  See `AntRunner.Interface.DamageValues.Shot` | 
+| ShotDamageUp | `256` | Ant was shot by a laser and incurred damage from above.  See `AntRunner.Interface.DamageValues.Shot` | 
+| BombDamage | `512` | Ant walked over a bomb and incurred damage.  See `AntRunner.Interface.DamageValues.Bomb` | 
+| PickUpBomb | `1024` | Ant picked up a Bomb Power-up.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
+| PickUpShield | `2048` | Ant picked up a Shield Power-up.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
+| PickUpHealth | `4096` | Ant picked up a Health Power-up.  See `AntRunner.Interface.ItemBonusValues.Health` | 
+| PickUpFlag | `8192` | Ant picked up the Flag. Run to the correct color home! | 
+| Dead | `16384` | Ant has died and will no longer be getting Tick() calls. | 
+| GameOver | `32768` | The game is over, either an ant successfully retrieved the flag or all ants have died. | 
 
 
 ## `GameState`
@@ -187,32 +187,32 @@ public enum AntRunner.Interface.Item
 
 Enum
 
-| Name | Summary | 
-| --- | --- | 
-| Empty | Nothing at all, aka empty. | 
-| SteelWall | Unbreakable steel wall. | 
-| BrickWall | Brick wall which may be destroyed with a laser shot. | 
-| Bomb | Bomb that will damage the ant if stepped on. Can be shot with the laser to destroy  See `AntRunner.Interface.DamageValues.Bomb` | 
-| PowerUpBomb | Bomb Power-up, adds bombs to the ant's inventory.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
-| PowerUpHealth | Health Power-up, adds more health level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Health` | 
-| PowerUpShield | Shield Power-up, adds more shield level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
-| RedAnt | The red ant. | 
-| BlueAnt | The blue ant. | 
-| GreenAnt | The green ant. | 
-| OrangeAnt | The orange ant. | 
-| PinkAnt | The pink ant. | 
-| YellowAnt | The yellow ant. | 
-| GrayAnt | The gray ant. | 
-| WhiteAnt | The white ant. | 
-| RedHome | The home for the red ant. | 
-| BlueHome | The home for the blue ant. | 
-| GreenHome | The home for the green ant. | 
-| OrangeHome | The home for the orange ant. | 
-| PinkHome | The home for the pink ant. | 
-| YellowHome | The home for the yellow ant. | 
-| GrayHome | The home for the gray ant. | 
-| WhiteHome | The home for the white ant. | 
-| Flag | The flag, pick this up and bring it to the correct color home. | 
+| Name | Value | Summary | 
+| --- | --- | --- | 
+| Empty | `0` | Nothing at all, aka empty. | 
+| SteelWall | `1` | Unbreakable steel wall. | 
+| BrickWall | `2` | Brick wall which may be destroyed with a laser shot. | 
+| Bomb | `3` | Bomb that will damage the ant if stepped on. Can be shot with the laser to destroy  See `AntRunner.Interface.DamageValues.Bomb` | 
+| PowerUpBomb | `4` | Bomb Power-up, adds bombs to the ant's inventory.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
+| PowerUpHealth | `5` | Health Power-up, adds more health level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Health` | 
+| PowerUpShield | `6` | Shield Power-up, adds more shield level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
+| RedAnt | `7` | The red ant. | 
+| BlueAnt | `8` | The blue ant. | 
+| GreenAnt | `9` | The green ant. | 
+| OrangeAnt | `10` | The orange ant. | 
+| PinkAnt | `11` | The pink ant. | 
+| YellowAnt | `12` | The yellow ant. | 
+| GrayAnt | `13` | The gray ant. | 
+| WhiteAnt | `14` | The white ant. | 
+| RedHome | `15` | The home for the red ant. | 
+| BlueHome | `16` | The home for the blue ant. | 
+| GreenHome | `17` | The home for the green ant. | 
+| OrangeHome | `18` | The home for the orange ant. | 
+| PinkHome | `19` | The home for the pink ant. | 
+| YellowHome | `20` | The home for the yellow ant. | 
+| GrayHome | `21` | The home for the gray ant. | 
+| WhiteHome | `22` | The home for the white ant. | 
+| Flag | `23` | The flag, pick this up and bring it to the correct color home. | 
 
 
 ## `ItemBonusValues`
@@ -243,16 +243,16 @@ public enum AntRunner.Interface.ItemColor
 
 Enum
 
-| Name | Summary | 
-| --- | --- | 
-| None | No color at all. | 
-| Red | Color for the RedAnt and RedHome | 
-| Blue | Color for the BlueAnt and BlueHome | 
-| Green | Color for the GreenAnt and GreenHome | 
-| Orange | Color for the OrangeAnt and OrangeHome | 
-| Pink | Color for the PinkAnt and PinkHome | 
-| Yellow | Color for the YellowAnt and YellowHome | 
-| Gray | Color for the GrayAnt and GrayHome | 
-| White | Color for the WhiteAnt and WhiteHome | 
+| Name | Value | Summary | 
+| --- | --- | --- | 
+| None | `0` | No color at all. | 
+| Red | `1` | Color for the RedAnt and RedHome | 
+| Blue | `2` | Color for the BlueAnt and BlueHome | 
+| Green | `3` | Color for the GreenAnt and GreenHome | 
+| Orange | `4` | Color for the OrangeAnt and OrangeHome | 
+| Pink | `5` | Color for the PinkAnt and PinkHome | 
+| Yellow | `6` | Color for the YellowAnt and YellowHome | 
+| Gray | `7` | Color for the GrayAnt and GrayHome | 
+| White | `8` | Color for the WhiteAnt and WhiteHome | 
 
 
