@@ -71,11 +71,9 @@ Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the fo
 
 ## Python
 
-The Python wrapper contains the [IronPython](https://ironpython.net) executable `ipy.exe`, the `python27` module folder and a `lib` folder containing the `ptvsd` module [Python Tools for Visual Studio debug server](https://github.com/Microsoft/ptvsd).
+The Python wrapper contains the Python 3.7.2 executable `python.exe`, supporting libraries, and the `ptvsd` module [Python Tools for Visual Studio debug server](https://github.com/Microsoft/ptvsd) compiled for Windows.
 
-**Currently I cannot get ptvsd to load with IronPython so Python debugging is not working.**
-
-Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port. The `ptvsd.port` value must match the port in `launch.json`.
+Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port. The `ptvsd.port` value must match the port in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
 ```javascript
 {
     "debug": 1,
@@ -91,3 +89,24 @@ Edit the `antsettings.json` file to turn node debugging on and off and to set yo
 The `Examples\python.zip` file contained in the release zip has a workspace for debugging already configured.
 
 Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Attach to Python` debug task will start the game, load the `Ant.py` file, and attach the debugger.
+
+## Ruby
+
+The Ruby wrapper contains the Ruby 2.6.1 executable `ruby.exe`, supporting libraries, and the `rdebug-ide` gem [ruby-debug-ide](https://github.com/ruby-debug/ruby-debug-ide) compiled for Windows.
+
+Edit the `antsettings.json` file to turn node debugging on and off and to set your rdebug-ide port. The `rdebug-ide.port` value must match the `remotePort` in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
+```javascript
+{
+    "debug": 1,
+    "rdebug-ide.port": "25490"
+}
+```
+
+### Setting up one click debugging for Ruby with Visual Studio Code
+
+1. Install the [Ruby extension](https://marketplace.visualstudio.com/items?itemName=rebornix.Ruby).
+2. Install Ruby and set up the required paths.
+
+The `Examples\ruby.zip` file contained in the release zip has a workspace for debugging already configured.
+
+Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Listen for rdebug-ide` debug task will start the game, load the `Ant.rb` file, and attach the debugger.
