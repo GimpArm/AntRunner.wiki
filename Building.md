@@ -48,12 +48,9 @@ class MyAnt extends AntRunner\Ant {
 ```
 
 ## Python
-Currently using [IronPython 2.7](https://ironpython.net) so you need to create a `.py` file, import the IronPython clr module `import clr`, add a reference to `AntRunner.Interface`, and create a class that extends `AntRunner.Intreface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
+Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Intreface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
 ```python
-import clr
-clr.AddReference("AntRunner.Interface")
 import AntRunner.Interface.Ant
-from AntRunner.Interface import *
 
 class MyAnt(AntRunner.Interface.Ant):
 	Name = "Python Ant"
@@ -64,6 +61,26 @@ class MyAnt(AntRunner.Interface.Ant):
 	def Tick(self, state):
 		#Game code here
 		pass
+```
+
+## Ruby
+Currently using Ruby 2.6.1 so you need to create a `.rb` file, `include AntRunner::Interface`, and create a class that inherits from `AntRunner::Intreface::Ant`.  Load the `.rb` file into `AntRunner.exe`.
+```ruby
+include AntRunner::Interface
+
+class MyAnt < AntRunner::Interface::Ant
+	def Name
+		"Ruby Ant"
+	end
+
+	def Initialize(mapWidth, mapHeight, color, startX, startY)
+		#Initialize code here
+	end
+
+	def Tick(state)
+		#Game code here
+	end
+end
 ```
 
 ## Tips
