@@ -33,22 +33,22 @@ AntRunner.Create({
 ```
 
 ## PHP
-Crate a `.php` file and a class that extends `AntRunner\Ant`.  Load the `.php` file into `AntRunner.exe`.
+Crate a `.php` file and a class that extends `\AntRunner_Interface\Ant`.  Load the `.php` file into `AntRunner.exe`. *Note that the namespace in PHP is `AntRunner_Interface` due to `Interface` being a key work in PHP.*
 ```php
 <?php
-class MyAnt extends AntRunner\Ant {
+class MyAnt extends \AntRunner_Interface\Ant {
     public $Name = "PHP Ant";
     public function Initialize($mapWidth, $mapHeight, $color, $startX, $startY) {
         //Initialize code here
     }
-    public function Tick(AntRunner\GameState $state) {
+    public function Tick(\AntRunner_Interface\GameState $state) {
         //Game code here
     }
 }
 ```
 
 ## Python
-Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Intreface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
+Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Interface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
 ```python
 import AntRunner.Interface.Ant
 
