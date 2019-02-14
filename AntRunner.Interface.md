@@ -3,25 +3,45 @@
 Base class for every ant, inherit from this class to create an ant.
 ```csharp
 public abstract class AntRunner.Interface.Ant
-
 ```
 
-Example
+### Examples
+#### C#
 ```csharp
 public class AwesomeAnt : Ant
 {
   //Your code here
 }
 ```
+#### PHP
+*Note: The Namespace in PHP is `AntRunner_Interface` because Interface is a keyword*
+```php
+class AwesomeAnt extends \AntRunner_Interface\Ant
+```
+#### JavaScript
+*Note: Due to the structure of Node modules, everything is in the `AntRunner` and Interface does not exist.*
+*Note: Creating a new class would leave the an object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner initializer.*
+```js
+AntRunner.Create({ "Name": "Awesome Ant" });
+```
+#### Python
+```python
+class AwesomeAnt(AntRunner.Interface.Ant):
+```
+#### Ruby
+```ruby
+class AwesomeAnt < AntRunner::Interface::Ant
+```
 
-Fields
+### Fields
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `AntAction` | Action | Action which will be performed for the end of the current tick cycle. Will be set to Wait after being read. | 
 
 
-Properties
+### Properties
+*Note: When **not** using a .NET assembly, the flag will be read from the `Flag.png` file in the same folder as loaded script.*
 
 | Type | Name | Summary | Example | 
 | --- | --- | --- | --- | 
@@ -30,14 +50,15 @@ Properties
 | `String` | Name | Readonly property for the name of the ant. | `public override string Name => "Awesome Ant";` |
 
 
-Methods
+### Methods
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `void` | Initialize(`Int32` mapWidth, `Int32` mapHeight, `ItemColor` antColor, `Int32` startX, `Int32` startY) | Initialize method called once before the start of each game. | 
 | `void` | Tick(`GameState` state) | Method called to begin processing for each turn. | 
 
-Initialize Example
+### Initialize Example
+#### C#
 ```csharp
 public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor, int startX, int startY)
 {
@@ -49,7 +70,51 @@ public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor,
 }
 ```
 
-Tick Example
+#### JavaScript
+```js
+"Initialize": function(mapWidth, mapHeight, color, startX, startY) {
+    this.MapWidth = mapWidth;
+    this.MapHeight = mapHeight;
+    this.MyColor = color;
+    this.CurrentX = startX;
+    this.CurrentY = startY;
+}
+```
+
+#### PHP
+```php
+public function Initialize($mapWidth, $mapHeight, $antColor, $startX, $startY) {
+    $this->_mapWidth = $mapWidth;
+    $this->_mapHeight = $mapHeight;
+    $this->_myColor = $antColor;
+    $this->_currentX = $startX;
+    $this->_currentY = $startY;
+}
+```
+
+#### Python
+```python
+def Initialize(self, mapWidth, mapHeight, color, startX, startY):
+    self.MapWidth = mapWidth
+    self.MapHeight = mapHeight
+    self.MyColor = color
+    self.CurrentX = startX
+    self.CurrentY = startY
+```
+
+#### Ruby
+```ruby
+def Initialize(mapWidth, mapHeight, color, startX, startY)
+    @MapWidth = mapWidth
+    @MapHeight = mapHeight
+    @MyColor = color
+    @CurrentX = startX
+    @CurrentY = startY
+end
+```
+
+### Tick Example
+#### C#
 ```csharp
 public override void Tick(GameState state)
 {
@@ -58,6 +123,36 @@ public override void Tick(GameState state)
 }
 ```
 
+#### JavaScript
+```js
+"Tick": function(state) {
+    //Do Stuff
+    this.Action = AntRunner.AntAction.Wait;
+}
+```
+
+#### PHP
+```php
+public function Tick(GameState $state) {
+    //Do Stuff
+    $this->Action = \AntRunner_Interface\AntAction::Wait;
+}
+```
+
+#### Python
+```python
+def Tick(self, state):
+    #Do Stuff
+    self.Action = AntRunner.Interface.AntAction.Wait
+```
+
+#### Ruby
+```ruby
+def Tick(state)
+    #Do Stuff
+    @Action = AntRunner::Interface::AntAction::Wait
+end
+```
 
 ## `AntAction`
 
@@ -65,10 +160,9 @@ Enum of available actions an ant can make per tick.
 ```csharp
 public enum AntRunner.Interface.AntAction
     : Enum, IComparable, IFormattable, IConvertible
-
 ```
 
-Enum
+### Enum
 
 | Name | Value | Summary | 
 | --- | --- |  --- | 
@@ -95,10 +189,9 @@ Enum
 Static class of constant values used when assigning damage to an ant.
 ```csharp
 public static class AntRunner.Interface.DamageValues
-
 ```
 
-Static Fields
+### Static Fields
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
@@ -113,10 +206,9 @@ Static Fields
 Response item when an Echo action is made.
 ```csharp
 public class AntRunner.Interface.EchoResponse
-
 ```
 
-Properties
+### Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
@@ -130,10 +222,9 @@ Enum flags of possible events that can occur as a result of all ants' GameAction
 ```csharp
 public enum AntRunner.Interface.GameEvent
     : Enum, IComparable, IFormattable, IConvertible
-
 ```
 
-Enum
+### Enum
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
@@ -160,10 +251,9 @@ Enum
 
 ```csharp
 public struct AntRunner.Interface.GameState
-
 ```
 
-Properties
+### Properties
 
 | Type | Name | Summary | 
 | --- | --- | --- | 
@@ -182,10 +272,9 @@ Enum of possible items on a map position.
 ```csharp
 public enum AntRunner.Interface.Item
     : Enum, IComparable, IFormattable, IConvertible
-
 ```
 
-Enum
+### Enum
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
@@ -220,10 +309,9 @@ Enum
 Static class of constant values used when assigning power-ups to an ant.
 ```csharp
 public static class AntRunner.Interface.ItemBonusValues
-
 ```
 
-Static Fields
+### Static Fields
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
@@ -238,10 +326,9 @@ Enum of the available ant and home colors.
 ```csharp
 public enum AntRunner.Interface.ItemColor
     : Enum, IComparable, IFormattable, IConvertible
-
 ```
 
-Enum
+### Enum
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
