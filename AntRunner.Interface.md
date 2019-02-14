@@ -48,7 +48,7 @@ end
 
 
 ### Properties
-*Note: When **not** using a .NET assembly, the flag will be read from the `Flag.png` file in the same folder as loaded script.*
+*Note: When **not** using a .NET assembly, the flag will be read from the `Flag.png` file in the same folder as the loaded script.*
 
 | Type | Name | Summary | Example | 
 | --- | --- | --- | --- | 
