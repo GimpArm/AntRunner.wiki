@@ -28,3 +28,5 @@
 - [`ItemColor`](AntRunner.Interface#itemcolor)
 
 ## [Map Creation](Maps)
+
+##[Custom Language Wrappers](Custom-Language-Wrappers)
