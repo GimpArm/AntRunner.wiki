@@ -33,7 +33,7 @@ AntRunner.Create({
 ```
 
 ## PHP
-Crate a `.php` file and a class that extends `\AntRunner_Interface\Ant`.  Load the `.php` file into `AntRunner.exe`. *Note that the namespace in PHP is `AntRunner_Interface` due to `Interface` being a key work in PHP.*
+Crate a `.php` file and a class that extends `\AntRunner_Interface\Ant`.  Load the `.php` file into `AntRunner.exe`. *Note that the namespace in PHP is `AntRunner_Interface` due to `Interface` being a key word in PHP.*
 ```php
 <?php
 class MyAnt extends \AntRunner_Interface\Ant {
