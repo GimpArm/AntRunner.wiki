@@ -16,21 +16,28 @@ public class AwesomeAnt : Ant
 #### PHP
 *Note: The Namespace in PHP is `AntRunner_Interface` because Interface is a keyword*
 ```php
-class AwesomeAnt extends \AntRunner_Interface\Ant
+class AwesomeAnt extends \AntRunner_Interface\Ant {
+    //Your code here
+}
 ```
 #### JavaScript
 *Note: Due to the structure of Node modules, everything is in the `AntRunner` and Interface does not exist.*
 *Note: Creating a new class would leave the an object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner initializer.*
 ```js
-AntRunner.Create({ "Name": "Awesome Ant" });
+AntRunner.Create({
+    //Your code here
+});
 ```
 #### Python
 ```python
 class AwesomeAnt(AntRunner.Interface.Ant):
+    #Your code here
 ```
 #### Ruby
 ```ruby
 class AwesomeAnt < AntRunner::Interface::Ant
+    #Your code here
+end
 ```
 
 ### Fields
@@ -127,7 +134,7 @@ public override void Tick(GameState state)
 ```js
 "Tick": function(state) {
     //Do Stuff
-    this.Action = AntRunner.AntAction.Wait;
+    this.Action = AntAction.Wait;
 }
 ```
 
@@ -135,7 +142,7 @@ public override void Tick(GameState state)
 ```php
 public function Tick(GameState $state) {
     //Do Stuff
-    $this->Action = \AntRunner_Interface\AntAction::Wait;
+    $this->Action = AntAction::Wait;
 }
 ```
 
@@ -143,14 +150,14 @@ public function Tick(GameState $state) {
 ```python
 def Tick(self, state):
     #Do Stuff
-    self.Action = AntRunner.Interface.AntAction.Wait
+    self.Action = AntAction.Wait
 ```
 
 #### Ruby
 ```ruby
 def Tick(state)
     #Do Stuff
-    @Action = AntRunner::Interface::AntAction::Wait
+    @Action = AntAction::Wait
 end
 ```
 
