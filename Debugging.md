@@ -32,7 +32,7 @@ The `Examples\csharp.zip` file contained in the release zip has a netstandard2.0
 
 The JavaScript wrapper contains a stripped down node server which means you can use any IDE or debugging tools which you can use to debug node. 
 
-Edit the `antsettings.json` file to turn node debugging on and off and to set your node port. If no port is set then a port is randomly selected.
+Edit the `antsettings.json` file to turn debugging on and off and to set your node port. If no port is set then a port is randomly selected.
 ```javascript
 {
     "debug": 1,
@@ -52,7 +52,7 @@ Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the fo
 The PHP wrapper contains a PHP 7.2.14 thread safe executable, the [Xdebug](https://xdebug.org) extension, and [pthreads](http://php.net/manual/en/book.pthreads.php) extension. You can use any IDE or debugging tools which you can use to debug PHP. **Due to the nature of PHP and command line execution debugging can be tricky.Xdebug can only work in a sychronous way - meaning that unless it is paused for any reason (start of the script, a breakpoint), you can not issue new commands to it (for example, setting new breakpoints). Alternatively, Xdebug will also get triggered when the PHP function 
 `xdebug_break();` is called**
 
-Edit the `antsettings.json` file to turn node debugging on and off and to set your [xdebug ide key](https://xdebug.org/docs/all_settings).
+Edit the `antsettings.json` file to turn debugging on and off and to set your [xdebug ide key](https://xdebug.org/docs/all_settings).
 ```javascript
 {
     "debug": 1,
@@ -73,7 +73,7 @@ Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the fo
 
 The Python wrapper contains the Python 3.7.2 executable `python.exe`, supporting libraries, and the `ptvsd` module [Python Tools for Visual Studio debug server](https://github.com/Microsoft/ptvsd) compiled for Windows.
 
-Edit the `antsettings.json` file to turn node debugging on and off and to set your ptvsd port. The `ptvsd.port` value must match the port in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
+Edit the `antsettings.json` file to turn debugging on and off and to set your ptvsd port. The `ptvsd.port` value must match the port in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
 ```javascript
 {
     "debug": 1,
@@ -94,7 +94,7 @@ Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the fo
 
 The Ruby wrapper contains the Ruby 2.6.1 executable `ruby.exe`, supporting libraries, and the `rdebug-ide` gem [ruby-debug-ide](https://github.com/ruby-debug/ruby-debug-ide) compiled for Windows.
 
-Edit the `antsettings.json` file to turn node debugging on and off and to set your rdebug-ide port. The `rdebug-ide.port` value must match the `remotePort` in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
+Edit the `antsettings.json` file to turn debugging on and off and to set your rdebug-ide port. The `rdebug-ide.port` value must match the `remotePort` in `launch.json`. **Setting debug mode on your ant will cause AntRunner to pause until the debugger is attached. If no debugger is attached then the ant will fail to load. Only set debug to 1 when you intend to connect a debugger**
 ```javascript
 {
     "debug": 1,
