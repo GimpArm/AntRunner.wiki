@@ -14,15 +14,15 @@ public class AwesomeAnt : Ant
 }
 ```
 #### PHP
-*Note: The Namespace in PHP is `AntRunner_Interface` because Interface is a keyword*
+*Note: The Namespace in PHP is `AntRunner_Interface` because Interface is a keyword.*
 ```php
 class AwesomeAnt extends \AntRunner_Interface\Ant {
     //Your code here
 }
 ```
 #### JavaScript
-*Note: Due to the structure of Node modules, everything is in the `AntRunner` and Interface does not exist.*
-*Note: Creating a new class would leave the an object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner initializer.*
+*Note: Due to the structure of Node modules, everything is in the `AntRunner` namespace and Interface does not exist.*
+*Note: Creating a new class would leave the object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner.Create() function.*
 ```js
 AntRunner.Create({
     //Your code here
