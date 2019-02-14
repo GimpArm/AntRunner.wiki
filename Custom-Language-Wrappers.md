@@ -107,7 +107,7 @@ Communicating with the target environment can be tricky. Some languages provide 
 
 I have settled on a very basic method of sending strings and using the first character to designate the command and all remaining characters to contain serialized data if needed.
 
-| Command | Value | Summary | 
+| Command | Meaning | Summary | 
 | --- | --- | --- |
 |  `T` | Tick | This is followed by a serialization of the `GameState` and expects an `Int32` response of the `AntAction`. | 
 | `I` | Initialize | This is followed by a serialized array of the 5 integers required for the method arguments. No response is expected. | 
