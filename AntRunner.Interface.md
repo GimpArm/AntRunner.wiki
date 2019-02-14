@@ -22,6 +22,7 @@ class AwesomeAnt extends \AntRunner_Interface\Ant {
 ```
 #### JavaScript
 *Note: Due to the structure of Node modules, everything is in the `AntRunner` namespace and Interface does not exist.*
+
 *Note: Creating a new class would leave the object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner.Create() function.*
 ```js
 AntRunner.Create({
