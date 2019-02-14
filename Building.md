@@ -48,7 +48,7 @@ class MyAnt extends \AntRunner_Interface\Ant {
 ```
 
 ## Python
-Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Interface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python file you need to also create a `___init___.py` file.
+Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Interface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python files you need to also create a `___init___.py` file.
 ```python
 import AntRunner.Interface.Ant
 
