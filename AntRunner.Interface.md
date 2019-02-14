@@ -245,7 +245,7 @@ Enum
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
-| None | `0` | No color at all. | 
+| None | `0` | No color at all. *Note: in Python this is `None_` due to `None` being a keyword* | 
 | Red | `1` | Color for the RedAnt and RedHome | 
 | Blue | `2` | Color for the BlueAnt and BlueHome | 
 | Green | `3` | Color for the GreenAnt and GreenHome | 
