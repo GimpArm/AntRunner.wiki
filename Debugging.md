@@ -1,10 +1,10 @@
+Executing the `AntRunner.exe` with the argument `debug` causes the game manager to wait for each ant to finish before continuing so you have time to debug. You can also press **F5** while `AntRunner.exe` is running to toggle debug mode on and off.
+
+All `AntRunner.exe` arguments which are paths to supported files (e.g. dll, js, php, py, rb) will attempt to load as ants at start up.
+
 ## C#
 
 *netstandard2.0 project is recommended.*
-
-Executing the `AntRunner.exe` with the argument `debug` causes the game manager to wait for each ant to finish before continuing so you have time to debug. You can also press **F5** while `AntRunner.exe` is running to toggle debug mode on and off.
-
-All `AntRunner.exe` arguments which are paths to dll files will attempt to load as ants at start up.
 
 The `Examples\csharp.zip` file contained in the release zip has a netstandard2.0 project for C# already configured.
 
