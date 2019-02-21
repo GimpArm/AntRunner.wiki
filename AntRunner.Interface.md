@@ -221,7 +221,7 @@ public class AntRunner.Interface.EchoResponse
 | Type | Name | Summary | 
 | --- | --- | --- | 
 | `Int32` | Distance | How many squares away is the item. | 
-| `Item` | Item | What item is there. | 
+| `Item` | Item | What item is there. Map edges always return `Item.SteelWall`. | 
 
 
 ## `GameEvent`
