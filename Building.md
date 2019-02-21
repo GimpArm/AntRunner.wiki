@@ -33,7 +33,7 @@ AntRunner.Create({
 ```
 
 ## PHP
-Crate a `.php` file and a class that extends `\AntRunner_Interface\Ant`.  Load the `.php` file into `AntRunner.exe`. *Note that the namespace in PHP is `AntRunner_Interface` due to `Interface` being a key word in PHP.*
+Create a `.php` file and a class that extends `\AntRunner_Interface\Ant`.  Load the `.php` file into `AntRunner.exe`. *Note that the namespace in PHP is `AntRunner_Interface` due to `Interface` being a key word in PHP.*
 ```php
 <?php
 class MyAnt extends \AntRunner_Interface\Ant {
@@ -48,7 +48,9 @@ class MyAnt extends \AntRunner_Interface\Ant {
 ```
 
 ## Python
-Currently using Python 3.7.2 so you need to create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Interface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python files you need to also create a `___init___.py` file.
+*Currently using Python 3.7.2*
+
+Create a `.py` file, `import AntRunner.Interface`, and create a class that inherits from `AntRunner.Interface.Ant`.  Load the `.py` file into `AntRunner.exe`. If you want to include other local python files you need to also create a `___init___.py` file.
 ```python
 import AntRunner.Interface.Ant
 
@@ -64,7 +66,9 @@ class MyAnt(AntRunner.Interface.Ant):
 ```
 
 ## Ruby
-Currently using Ruby 2.6.1 so you need to create a `.rb` file, `include AntRunner::Interface`, and create a class that inherits from `AntRunner::Intreface::Ant`.  Load the `.rb` file into `AntRunner.exe`.
+*Currently using Ruby 2.6.1*
+
+Create a `.rb` file, `include AntRunner::Interface`, and create a class that inherits from `AntRunner::Intreface::Ant`.  Load the `.rb` file into `AntRunner.exe`.
 ```ruby
 include AntRunner::Interface
 
