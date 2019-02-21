@@ -49,10 +49,10 @@ Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the fo
 
 ## PHP
 
-The PHP wrapper contains a PHP 7.2.14 thread safe executable, the [Xdebug](https://xdebug.org) extension, and [pthreads](http://php.net/manual/en/book.pthreads.php) extension. You can use any IDE or debugging tools which you can use to debug PHP. **Due to the nature of PHP and command line execution debugging can be tricky.Xdebug can only work in a sychronous way - meaning that unless it is paused for any reason (start of the script, a breakpoint), you can not issue new commands to it (for example, setting new breakpoints). Alternatively, Xdebug will also get triggered when the PHP function 
+The PHP wrapper contains a PHP 7.2.14 thread safe executable, the [Xdebug](https://xdebug.org) extension, and [pthreads](http://php.net/manual/en/book.pthreads.php) extension. You can use any IDE or debugging tools which you can use to debug PHP. **Due to the nature of PHP and command line execution debugging can be tricky. Xdebug can only work in a sychronous way - meaning that unless it is paused for any reason (start of the script, a breakpoint), you can not issue new commands to it (for example, setting new breakpoints). Alternatively, Xdebug will also get triggered when the PHP function 
 `xdebug_break();` is called**
 
-Edit the `antsettings.json` file to turn debugging on and off and to set your [xdebug ide key](https://xdebug.org/docs/all_settings).
+Edit the `antsettings.json` file to turn debugging on and off and to set your [xdebug ide key](https://xdebug.org/docs/all_settings) (For Visual Studio Code this should be "VSCODE").
 ```javascript
 {
     "debug": 1,
