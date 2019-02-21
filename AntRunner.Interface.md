@@ -43,27 +43,27 @@ end
 
 ### Fields
 
-| Type | Name | Summary | 
+| Name | | Type Summary | 
 | --- | --- | --- | 
-| `AntAction` | Action | Action which will be performed for the end of the current tick cycle. Will be set to Wait after being read. | 
+| Action | `AntAction` | Action which will be performed for the end of the current tick cycle. Will be set to Wait after being read. | 
 
 
 ### Properties
 *Note: When **not** using a .NET assembly, the flag will be read from the `Flag.png` file in the same folder as the loaded script.*
 
-| Type | Name | Summary | Example | 
+| Name | Type | Summary | Example | 
 | --- | --- | --- | --- | 
-| `Stream` | Flag | Overridable Stream to return binary data for use by BitmapFrame.Create() of the ant's Flag. | `public override Stream Flag => typeof(Ant).Assembly.GetManifestResourceStream("AwesomeAnt.Flag.png");` | 
-| `String` | FlagResource | Overridable string to return the name of an embedded resource for use the ant's Flag | `public override string FlagResource => "AwesomeAnt.Flag.png";`| 
-| `String` | Name | Readonly property for the name of the ant. | `public override string Name => "Awesome Ant";` |
+| Flag | `Stream` | Overridable Stream to return binary data for use by BitmapFrame.Create() of the ant's Flag. | `public override Stream Flag => typeof(Ant).Assembly.GetManifestResourceStream("AwesomeAnt.Flag.png");` | 
+| FlagResource | `String` | Overridable string to return the name of an embedded resource for use the ant's Flag. Ignored if Flag is overridden. | `public override string FlagResource => "AwesomeAnt.Flag.png";`| 
+| Name | `String` | Readonly property for the name of the ant. | `public override string Name => "Awesome Ant";` |
 
 
 ### Methods
 
-| Type | Name | Summary | 
+| Name | Return Type | Summary | 
 | --- | --- | --- | 
-| `void` | Initialize(`Int32` mapWidth, `Int32` mapHeight, `ItemColor` antColor, `Int32` startX, `Int32` startY) | Initialize method called once before the start of each game. | 
-| `void` | Tick(`GameState` state) | Method called to begin processing for each turn. | 
+| Initialize(`Int32` mapWidth, `Int32` mapHeight, `ItemColor` antColor, `Int32` startX, `Int32` startY) | `void` | Initialize method called once before the start of each game. | 
+| Tick(`GameState` state) | `void` | Method called to begin processing for each turn. | 
 
 ### Initialize Example
 #### C#
@@ -92,11 +92,11 @@ public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor,
 #### PHP
 ```php
 public function Initialize($mapWidth, $mapHeight, $antColor, $startX, $startY) {
-    $this->_mapWidth = $mapWidth;
-    $this->_mapHeight = $mapHeight;
-    $this->_myColor = $antColor;
-    $this->_currentX = $startX;
-    $this->_currentY = $startY;
+    $this->MapWidth = $mapWidth;
+    $this->MapHeight = $mapHeight;
+    $this->MyColor = $antColor;
+    $this->CurrentX = $startX;
+    $this->CurrentY = $startY;
 }
 ```
 
@@ -218,10 +218,10 @@ public class AntRunner.Interface.EchoResponse
 
 ### Properties
 
-| Type | Name | Summary | 
+| Name | Type | Summary | 
 | --- | --- | --- | 
-| `Int32` | Distance | How many squares away is the item. | 
-| `Item` | Item | What item is there. Map edges always return `Item.SteelWall`. | 
+| Distance | `Int32` | How many squares away is the item. | 
+| Item | `Item` | What item is there. Map edges always return `Item.SteelWall`. | 
 
 
 ## `GameEvent`
@@ -250,7 +250,7 @@ public enum AntRunner.Interface.GameEvent
 | PickUpBomb | `1024` | Ant picked up a Bomb Power-up.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
 | PickUpShield | `2048` | Ant picked up a Shield Power-up.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
 | PickUpHealth | `4096` | Ant picked up a Health Power-up.  See `AntRunner.Interface.ItemBonusValues.Health` | 
-| PickUpFlag | `8192` | Ant picked up the Flag. Run to the correct color home! | 
+| PickUpFlag | `8192` | Ant picked up the Flag. Run to the correct color home! When you pick up the flag then all other ants know exactly where you are. | 
 | Dead | `16384` | Ant has died and will no longer be getting Tick() calls. | 
 | GameOver | `32768` | The game is over, either an ant successfully retrieved the flag or all ants have died. | 
 
@@ -263,15 +263,15 @@ public struct AntRunner.Interface.GameState
 
 ### Properties
 
-| Type | Name | Summary | 
+| Name | Type | Summary | 
 | --- | --- | --- | 
-| `ItemColor` | AntWithFlag | If an ant has the flag, this is the color of that ant. If no ants have the flag then this value is ItemColor.None. | 
-| `GameEvent` | Event | Flag enum of which events occurred due to the previous Tick() GameAction. | 
-| `Int32` | FlagX | If an ant has the flag, this is their current X position on the map. If no ants have the flag then this value is -1. | 
-| `Int32` | FlagY | If an ant has the flag, this is their current Y position on the map. If no ants have the flag then this value is -1. | 
-| `Boolean` | HasFlag | Boolean value if an ant has the flag. | 
-| `EchoResponse` | Response | Echo response of the previous Tick GameAction. If previous Tick was not an echo action then this is null.  See `AntRunner.Interface.AntAction.EchoRight` `AntRunner.Interface.AntAction.EchoLeft` `AntRunner.Interface.AntAction.EchoUp` `AntRunner.Interface.AntAction.EchoDown` | 
-| `Int64` | TickNumber | Long value of the tick turn, starts with 0 and each Tick() call is increased by 1.  See `AntRunner.Interface.Ant.Tick(AntRunner.Interface.GameState)` | 
+| AntWithFlag | `ItemColor` | If an ant has the flag, this is the color of that ant. If no ants have the flag then this value is ItemColor.None. | 
+| Event | `GameEvent` | Flag enum of which events occurred due to the previous Tick GameAction. | 
+| FlagX | `Int32` | If an ant has the flag, this is their current X position on the map. If no ants have the flag then this value is -1. | 
+| FlagY | `Int32` | If an ant has the flag, this is their current Y position on the map. If no ants have the flag then this value is -1. | 
+| HasFlag | `Boolean` | Boolean value if an ant has the flag. You should try to prevent this ant from reaching its home. | 
+| Response | `EchoResponse` | Echo response of the previous Tick GameAction. If previous Tick was not an echo action then this is null. See `AntRunner.Interface.AntAction.EchoRight` `AntRunner.Interface.AntAction.EchoLeft` `AntRunner.Interface.AntAction.EchoUp` `AntRunner.Interface.AntAction.EchoDown` | 
+| TickNumber | `Int64` | Long value of the tick turn, starts with 0 and each Tick() call is increased by 1.  See `AntRunner.Interface.Ant.Tick(AntRunner.Interface.GameState)` | 
 
 
 ## `Item`
@@ -288,11 +288,11 @@ public enum AntRunner.Interface.Item
 | --- | --- | --- | 
 | Empty | `0` | Nothing at all, aka empty. | 
 | SteelWall | `1` | Unbreakable steel wall. | 
-| BrickWall | `2` | Brick wall which may be destroyed with a laser shot. | 
-| Bomb | `3` | Bomb that will damage the ant if stepped on. Can be shot with the laser to destroy  See `AntRunner.Interface.DamageValues.Bomb` | 
-| PowerUpBomb | `4` | Bomb Power-up, adds bombs to the ant's inventory.  See `AntRunner.Interface.ItemBonusValues.Bomb` | 
-| PowerUpHealth | `5` | Health Power-up, adds more health level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Health` | 
-| PowerUpShield | `6` | Shield Power-up, adds more shield level to the ant, maximum 100.  See `AntRunner.Interface.ItemBonusValues.Shield` | 
+| BrickWall | `2` | Brick wall which may be destroyed with a laser shot. There is a 25% chance a power-up will come from shooting this. | 
+| Bomb | `3` | Bomb that will damage the ant if stepped on. Can be shot with the laser to destroy. See `AntRunner.Interface.DamageValues.Bomb` | 
+| PowerUpBomb | `4` | Bomb Power-up, adds bombs to the ant's inventory. See `AntRunner.Interface.ItemBonusValues.Bomb` | 
+| PowerUpHealth | `5` | Health Power-up, adds more health level to the ant, maximum 100. See `AntRunner.Interface.ItemBonusValues.Health` | 
+| PowerUpShield | `6` | Shield Power-up, adds more shield level to the ant, maximum 100. See `AntRunner.Interface.ItemBonusValues.Shield` | 
 | RedAnt | `7` | The red ant. | 
 | BlueAnt | `8` | The blue ant. | 
 | GreenAnt | `9` | The green ant. | 
@@ -323,9 +323,9 @@ public static class AntRunner.Interface.ItemBonusValues
 
 | Name | Value | Summary | 
 | --- | --- | --- | 
-| Bomb | `4` | Amount of bombs added to an ant's inventory when a bomb power-up is acquired.  See `AntRunner.Interface.Item.PowerUpBomb` | 
-| Health | `25` | Amount of health that is restored when a health power-up is acquired.  See `AntRunner.Interface.Item.PowerUpHealth` | 
-| Shield | `25` | Amount of shield that is restored when a shield power-up is acquired.  See `AntRunner.Interface.Item.PowerUpShield` | 
+| Bomb | `4` | Amount of bombs added to an ant's inventory when a bomb power-up is acquired. See `AntRunner.Interface.Item.PowerUpBomb` | 
+| Health | `25` | Amount of health that is restored when a health power-up is acquired. See `AntRunner.Interface.Item.PowerUpHealth` | 
+| Shield | `25` | Amount of shield that is restored when a shield power-up is acquired. See `AntRunner.Interface.Item.PowerUpShield` | 
 
 
 ## `ItemColor`
