@@ -1,4 +1,4 @@
-Executing the `AntRunner.exe` with the argument `debug` causes the game manager to wait for each ant to finish before continuing so you have time to debug. You can also press **F5** while `AntRunner.exe` is running to toggle debug mode on and off.
+Executing the `AntRunner.exe` with the argument `debug` causes the game manager to wait for each ant to finish before continuing so you have time to debug. You can also press **F5** while `AntRunner.exe` is running to toggle debug mode on and off. You will want this due to the multi-threaded nature of the game. Without it your ant will receive multiple  `Tick()` calls per second making debugging difficult.
 
 All `AntRunner.exe` arguments which are paths to supported files (e.g. dll, js, php, py, rb) will attempt to load as ants at start up.
 
