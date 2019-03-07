@@ -110,3 +110,22 @@ Edit the `antsettings.json` file to turn debugging on and off and to set your rd
 The `Examples\ruby.zip` file contained in the release zip has a workspace for debugging already configured.
 
 Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Listen for rdebug-ide` debug task will start the game, load the `Ant.rb` file, and attach the debugger.
+
+
+## TypeScript (node)
+
+The TypeScript is run using the JavaScript wrapper which contains a stripped down node server which means you can use any IDE or debugging tools which you can use to debug node. 
+
+Edit the `antsettings.json` file to turn debugging on and off and to set your node port. If no port is set then a port is randomly selected.
+```javascript
+{
+    "debug": 1,
+    "nodejs.port": 45378
+}
+```
+
+### Setting up one click debugging for JavaScript with Visual Studio Code
+
+The `Examples\ts.zip` file contained in the release zip has a workspace for debugging already configured.
+
+Simply edit the `.vscode\settings.json` and set the `"antrunner.root"` to the folder which contains `AntRunner.exe`. Then running the `Attach Node` debug task will start the game, load the resuling `Ant.js` file, and attach the debugger.
