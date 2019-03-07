@@ -17,7 +17,7 @@ public class MyAnt : Ant {
 ```
 
 
-## JavsScript (node)
+## JavaScript (node)
 Create a `.js` file and `require("antrunner");` (available as an npm package) and set your ant object to `modules.exports.default`. Load the `.js` file into `AntRunner.exe`.
 ```javascript
 var AntRunner = require("AntRunner");
@@ -88,6 +88,22 @@ class MyAnt < AntRunner::Interface::Ant
 		#Game code here
 	end
 end
+```
+
+
+## TypeScript (node)
+Create a `.ts` file and `import * from "antrunner";` (available as an npm package) and export default a class that extends `Ant`. Compile and load the resulting `.js` file into `AntRunner.exe`.
+```javascript
+import { GameEvent, Item, ItemColor, AntAction, EchoResponse, GameState, Ant, DamageValues, ItemBonusValues } from "antrunner";
+export default class ExampleAnt extends Ant {
+    public Name: string = "TypeScript Ant";
+    public Initialize(mapWidth: number, mapHeight: number, color: ItemColor, startX: number, startY: number) {
+        //Initialize code here
+    }
+    public Tick(state: GameState) {
+        //Game code here
+    }
+}
 ```
 
 ## Tips
