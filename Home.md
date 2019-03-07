@@ -5,6 +5,7 @@
 - [`PHP`](Building#php)
 - [`Python`](Building#python)
 - [`Ruby`](Building#ruby)
+- [`TypeScript`](Building#typescript-node)
 - [`Tips`](Building#tips)
 
 ## [Debugging](Debugging)
@@ -13,6 +14,7 @@
 - [`JavaScript`](Debugging#javascript-node)
 - [`PHP`](Debugging#php)
 - [`Python`](Debugging#python)
+- [`TypeScript`](Debugging#typescript-node)
 - [`Ruby`](Debugging#ruby)
 
 ## [AntRunner.Interface](AntRunner.Interface)
