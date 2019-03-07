@@ -18,18 +18,21 @@ public class MyAnt : Ant {
 
 
 ## JavsScript (node)
-Create a `.js` file and `require("AntRunner");` and pass your ant object to `AntRunner.Create()`. Load the `.js` file into `AntRunner.exe`.
+Create a `.js` file and `require("antrunner");` (available as an npm package) and set your ant object to `modules.exports.default`. Load the `.js` file into `AntRunner.exe`.
 ```javascript
 var AntRunner = require("AntRunner");
-AntRunner.Create({
-    "Name": "NodeJs Ant",
-    "Initialize" : function(mapWidth, mapHeight, color, startX, startY) {
+modules.exports.default = (function() {
+   function ExampleAnt() {
+        this.Name = "NodeJs Ant";
+    }
+    ExampleAnt.prototype.Initialize = function(mapWidth, mapHeight, color, startX, startY) {
         //Initialize code here
-    },
-    "Tick": function(state) {
+    };
+    ExampleAnt.prototype.Tick = function(state) {
         //Game code here
     }
-};
+    return ExampleAnt;
+}());
 ```
 
 ## PHP
