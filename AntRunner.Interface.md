@@ -23,11 +23,13 @@ class AwesomeAnt extends \AntRunner_Interface\Ant {
 #### JavaScript
 *Note: Due to the structure of Node modules, everything is in the `AntRunner` namespace and Interface does not exist.*
 
-*Note: Creating a new class would leave the object inaccessible outside the file's scope. Instead pass your ant object to the AntRunner.Create() function.*
 ```js
-AntRunner.Create({
-    //Your code here
-});
+module.exports.default = (function () {
+    var YourAnt = function() {
+        //Your code here
+    };
+    return YourAnt;
+}());
 ```
 #### Python
 ```python
@@ -39,6 +41,14 @@ class AwesomeAnt(AntRunner.Interface.Ant):
 class AwesomeAnt < AntRunner::Interface::Ant
     #Your code here
 end
+```
+#### TypeScript
+*Note: Due to the structure of Node modules, everything is in the `AntRunner` namespace and Interface does not exist.*
+
+```js
+export default class ExampleAnt extends AntRunner.Ant {
+    //Your code here
+}
 ```
 
 ### Fields
@@ -80,13 +90,13 @@ public override void Initialize(int mapWidth, int mapHeight, ItemColor antColor,
 
 #### JavaScript
 ```js
-"Initialize": function(mapWidth, mapHeight, color, startX, startY) {
+YourAnt.prototype.Initialize = function(mapWidth, mapHeight, color, startX, startY) {
     this.MapWidth = mapWidth;
     this.MapHeight = mapHeight;
     this.MyColor = color;
     this.CurrentX = startX;
     this.CurrentY = startY;
-}
+};
 ```
 
 #### PHP
@@ -121,6 +131,17 @@ def Initialize(mapWidth, mapHeight, color, startX, startY)
 end
 ```
 
+#### TypeScript
+```js
+public Initialize(mapWidth: number, mapHeight: number, color: ItemColor, startX: number, startY: number) {
+    this.mapWidth = mapWidth;
+    this.mapHeight = mapHeight;
+    this.myColor = color;
+    this.currentX = startX;
+    this.currentY = startY;
+}
+```
+
 ### Tick Example
 #### C#
 ```csharp
@@ -133,10 +154,10 @@ public override void Tick(GameState state)
 
 #### JavaScript
 ```js
-"Tick": function(state) {
+YourAnt.prototype.Tick = function(state) {
     //Do Stuff
     this.Action = AntAction.Wait;
-}
+};
 ```
 
 #### PHP
@@ -162,6 +183,13 @@ def Tick(state)
 end
 ```
 
+#### TypeScript
+```js
+public Tick(state: GameState) {
+    //Do Stuff
+    this.Action = AntAction.Wait;
+}
+```
 ## `AntAction`
 
 Enum of available actions an ant can make per tick.
