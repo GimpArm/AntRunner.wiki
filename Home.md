@@ -6,7 +6,8 @@
 - [`Python`](Building#python)
 - [`Ruby`](Building#ruby)
 - [`TypeScript`](Building#typescript-node)
-- [`Tips`](Building#tips)
+
+## [Tips](Tips)
 
 ## [Debugging](Debugging)
 
